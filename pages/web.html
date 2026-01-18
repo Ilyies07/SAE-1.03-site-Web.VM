@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Déploiement Web — SAÉ S1.03</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="../index.html">SAÉ S1.03</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu1">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu1">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="../index.html">Accueil</a></li>
+                <li class="nav-item"><a class="nav-link" href="contexte.html">Contexte</a></li>
+                <li class="nav-item"><a class="nav-link" href="infrastructure.html">Infrastructure</a></li>
+                <li class="nav-item"><a class="nav-link active" href="web.html">Déploiement Web</a></li>
+                <li class="nav-item"><a class="nav-link" href="production_final.html">Production Finale</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html">À propos</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<main>
+
+    <section>
+        <h1>Déploiement du site web</h1>
+
+        <p>
+            Une fois notre serveur Ubuntu opérationnel, nous avons installé Apache afin d’héberger notre site web.
+            Apache est un serveur HTTP très utilisé, fiable et parfaitement adapté à un projet étudiant comme le nôtre.
+        </p>
+
+        <h2>Installation du serveur Apache</h2>
+
+        <p>
+            L’installation d’Apache se fait via le gestionnaire de paquets d’Ubuntu. Cette étape installe le service
+            <code>apache2</code> et configure automatiquement un site par défaut accessible depuis un navigateur.
+        </p>
+
+        <img src="../assets/images/apache/apache_install.png" class="image1" alt="Installation d’Apache">
+        <p class="caption">
+            Installation du serveur Apache via la commande <code>sudo apt install apache2</code>.
+        </p>
+
+        <p>
+            Pour vérifier que le serveur fonctionne correctement, nous avons accédé à l’adresse IP de la machine
+            virtuelle depuis un navigateur. L’apparition de la page de test confirme que le service Apache est actif
+            et prêt à recevoir notre site.
+        </p>
+
+        <img src="../assets/images/apache/apache_test_page.png" class="image1" alt="Page de test Apache">
+        <p class="caption">
+            Page de test par défaut d’Apache, confirmant que le serveur web répond correctement.
+        </p>
+    </section>
+
+    <section>
+        <h2>Déploiement du site avec PhpStorm</h2>
+
+        <p>
+            Pour transférer notre site web sur le serveur, nous avons utilisé PhpStorm. Cet IDE permet de configurer
+            une connexion SFTP sécurisée, de mapper les dossiers locaux avec ceux du serveur, et d’envoyer les fichiers
+            directement depuis l’interface.
+        </p>
+
+        <h3>Configuration du serveur SFTP</h3>
+
+        <p>
+            Nous avons ajouté une nouvelle configuration de déploiement dans PhpStorm en choisissant le type
+            <strong>SFTP</strong>. Nous avons renseigné l’adresse IP du serveur, le port SSH (22), ainsi que les
+            identifiants du compte administrateur.
+        </p>
+
+        <img src="../assets/images/phpStorm/phpstorm_deployment_config.png" class="image1" alt="Configuration SFTP dans PhpStorm">
+        <p class="caption">
+            Configuration du serveur distant dans PhpStorm via le protocole SFTP.
+        </p>
+
+        <h3>Mapping des dossiers locaux et distants</h3>
+
+        <p>
+            Une fois la connexion établie, nous avons défini le mapping entre le dossier local contenant notre site
+            et le dossier distant <code>/var/www/html/</code> utilisé par Apache. Cela permet à PhpStorm de savoir
+            où envoyer chaque fichier.
+        </p>
+
+        <img src="../assets/images/phpStorm/phpstorm_mapping.png" class="image1" alt="Mapping des dossiers dans PhpStorm">
+        <p class="caption">
+            Association entre les dossiers locaux et distants pour le déploiement automatique.
+        </p>
+
+        <h3>Upload des fichiers et vérification</h3>
+
+        <p>
+            Une fois le mapping configuré, nous avons lancé l’upload des fichiers. PhpStorm affiche une confirmation
+            pour chaque fichier transféré. Après le déploiement, nous avons vérifié dans le navigateur que notre site
+            était bien en ligne.
+        </p>
+
+        <img src="../assets/images/phpStorm/phpstorm_upload_success.png" class="image1" alt="Upload réussi dans PhpStorm">
+        <p class="caption">
+            Confirmation du transfert des fichiers vers le serveur distant.
+        </p>
+
+        <p>
+            Grâce à cette méthode, et à ce test rapide pour tester le bon fonctionnement, nous avons pu mettre en ligne notre site rapidement et efficacement, tout en
+            gardant un contrôle précis sur les fichiers envoyés.
+        </p>
+        <h3>Ajout du site web dans Apache</h3>
+
+        <p>
+            Une fois le site développé, nous avons transféré les fichiers dans le répertoire d’Apache sur la machine virtuelle Ubuntu.
+            Cela nous permet d’accéder au site localement via le navigateur, en passant par le serveur web configuré.
+        </p>
+
+        <img src="../assets/images/phpStorm/ajout_web_apache.png" class="image1" alt="Ajout du site dans Apache">
+
+        <h3>Affichage des pages du site via Apache</h3>
+
+        <p>
+            Voici un aperçu des différentes pages du site web, telles qu’elles apparaissent lorsqu’elles sont servies par Apache sur la VM Ubuntu.
+        </p>
+
+        <img src="../assets/images/phpStorm/page_contexte.png" class="image1" alt="Page Contexte">
+        <p class="caption">
+            Page de contexte.
+        </p>
+        <img src="../assets/images/phpStorm/page_infrastructure.png" class="image1" alt="Page Infrastructure">
+        <p class="caption">
+            Page d'infrastructure.
+        </p>
+        <img src="../assets/images/phpStorm/page_prod_finale.png" class="image1" alt="Page Production Finale">
+        <p class="caption">
+            Page de production finale (diagramme de Gantt etc).
+        </p>
+        <img src="../assets/images/phpStorm/page_a_propos.png" class="image1" alt="Page À propos">
+        <p class="caption">
+            Page à propos.
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    SAÉ S1.03 — IUT de Paris Rives de Seine — 2025/2026
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

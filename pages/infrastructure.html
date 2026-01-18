@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Infrastructure — SAÉ S1.03</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="../index.html">SAÉ S1.03</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu1">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu1">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="../index.html">Accueil</a></li>
+                <li class="nav-item"><a class="nav-link" href="contexte.html">Contexte</a></li>
+                <li class="nav-item"><a class="nav-link active" href="infrastructure.html">Infrastructure</a></li>
+                <li class="nav-item"><a class="nav-link" href="web.html">Déploiement Web</a></li>
+                <li class="nav-item"><a class="nav-link" href="production_final.html">Production Finale</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html">À propos</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<main>
+
+    <section>
+        <h1>Installation de VMware Workstation et création de la machine virtuelle</h1>
+
+        <p>
+            Pour mettre en place notre infrastructure, nous avons commencé par installer VMware Workstation.
+            Ce logiciel de virtualisation nous permet de créer et de gérer des machines virtuelles directement
+            depuis notre poste de travail. L’objectif est d’isoler notre futur serveur dans un environnement
+            dédié, sans modifier le système de l’ordinateur hôte.
+        </p>
+
+        <img src="../assets/images/vm/vmware_installation.png" class="image1" alt="Installation de VMware Workstation">
+        <p class="caption">
+            Installation de VMware Workstation, l’outil utilisé pour créer et exécuter la machine virtuelle du serveur.
+        </p>
+
+        <p>
+            Une fois VMware installé, nous avons lancé l’assistant de création d’une nouvelle machine virtuelle.
+            L’une des premières étapes consiste à choisir un nom pour la VM. Nous avons opté pour un nom explicite,
+            afin de pouvoir la retrouver facilement parmi d’éventuelles autres machines virtuelles.
+        </p>
+
+        <img src="../assets/images/vm/vm_name.png" class="image1" alt="Nom de la machine virtuelle">
+        <p class="caption">
+            Choix du nom de la machine virtuelle, ce qui facilite la gestion lorsque plusieurs VMs coexistent.
+        </p>
+
+        <p>
+            L’étape suivante est la sélection de l’image ISO du système d’exploitation que nous souhaitons installer.
+            Nous avons choisi l’ISO d’Ubuntu Server, qui servira de support d’installation lors du premier démarrage
+            de la machine virtuelle.
+        </p>
+
+        <img src="../assets/images/vm/vm_choose_iso.png" class="image1" alt="Choix de l’ISO Ubuntu Server">
+        <p class="caption">
+            Sélection de l’image ISO d’Ubuntu Server, utilisée comme source pour installer le système dans la VM.
+        </p>
+
+        <p>
+            VMware propose ensuite la fonctionnalité “Easy Install”, qui permet de renseigner à l’avance certaines
+            informations (langue, nom de l’utilisateur, mot de passe, etc.). Cette configuration automatique permet
+            de simplifier et d’accélérer le processus d’installation du système.
+        </p>
+
+        <img src="../assets/images/vm/vm_easy_install_user_info.png" class="image1" alt="Easy Install dans VMware">
+        <p class="caption">
+            Configuration de l’utilisateur et des paramètres de base via Easy Install afin d’automatiser l’installation.
+        </p>
+
+        <p>
+            Avant de finaliser la création de la VM, nous avons ajusté les paramètres matériels virtuels, comme la
+            quantité de mémoire vive, le nombre de processeurs et la taille du disque dur virtuel. Ces choix ont un
+            impact direct sur les performances de la machine virtuelle et sur sa capacité à exécuter les services
+            que nous allons installer.
+        </p>
+
+        <img src="../assets/images/vm/vm_configuration.png" class="image1" alt="Configuration matérielle de la VM">
+        <p class="caption">
+            Configuration de la RAM, du processeur et du stockage attribués à la machine virtuelle.
+        </p>
+
+        <p>
+            Enfin, un récapitulatif présente l’ensemble des paramètres choisis. Après vérification de ces informations,
+            nous avons validé la création de la machine virtuelle, qui est alors prête à démarrer pour lancer
+            l’installation d’Ubuntu Server.
+        </p>
+
+        <img src="../assets/images/vm/recap_vm.png" class="image1" alt="Récapitulatif de la machine virtuelle">
+        <p class="caption">
+            Récapitulatif final de la configuration de la machine virtuelle avant sa création définitive.
+        </p>
+    </section>
+
+    <section>
+        <h2>Installation d’Ubuntu Server sur la machine virtuelle</h2>
+
+        <p>
+            Une fois la machine virtuelle créée, nous avons démarré celle-ci en utilisant l’image ISO d’Ubuntu Server.
+            Au lancement, l’installateur d’Ubuntu propose différents choix de langue, de disposition de clavier et
+            d’options de base. Cette étape marque le début de l’installation du système d’exploitation à l’intérieur
+            de la VM.
+        </p>
+
+        <img src="../assets/images/ubuntu/ubuntu_installer.png" class="image1" alt="Écran de l’installateur Ubuntu">
+        <p class="caption">
+            Lancement de l’installateur d’Ubuntu Server au premier démarrage de la machine virtuelle.
+        </p>
+
+        <p>
+            Nous avons ensuite sélectionné les options importantes pour le serveur : version d’Ubuntu, configuration
+            du réseau, partitionnement du disque et choix des services supplémentaires à installer. Ces paramètres
+            définissent le comportement et les fonctionnalités de base du futur serveur.
+        </p>
+
+        <img src="../assets/images/ubuntu/ubuntu_install_options.png" class="image1" alt="Options d’installation Ubuntu">
+        <p class="caption">
+            Choix des options d’installation, comme la configuration du disque et les paquets à installer.
+        </p>
+
+        <p>
+            Après validation des paramètres, l’installation se lance et copie les fichiers nécessaires sur le disque
+            virtuel. Cette phase peut prendre quelques minutes. Pendant ce temps, le système configure également
+            les services de base et applique les réglages choisis précédemment.
+        </p>
+
+        <img src="../assets/images/ubuntu/ubuntu_install_progress.png" class="image1" alt="Progression de l’installation Ubuntu">
+        <p class="caption">
+            Progression de l’installation d’Ubuntu Server sur le disque de la machine virtuelle.
+        </p>
+
+        <p>
+            À la fin du processus, un message confirme que l’installation est terminée. La machine virtuelle peut
+            alors redémarrer, cette fois-ci directement sur le système installé. Nous disposons désormais d’un
+            serveur Ubuntu fonctionnel, prêt à être configuré pour accueillir nos services.
+        </p>
+
+        <img src="../assets/images/ubuntu/ubuntu-finish.png" class="image1" alt="Fin de l’installation Ubuntu">
+        <p class="caption">
+            Fin de l’installation d’Ubuntu Server : la machine virtuelle est prête à être utilisée comme serveur.
+        </p>
+    </section>
+
+    <section>
+        <h2>Création des comptes utilisateurs et du groupe de travail</h2>
+
+        <p>
+            Une fois le système installé, nous avons configuré les comptes utilisateurs nécessaires pour l’utilisation
+            du serveur. L’objectif est de séparer les rôles et de respecter les bonnes pratiques de sécurité, en
+            distinguant notamment un compte administrateur et des comptes utilisateurs classiques.
+        </p>
+
+        <p>
+            Nous avons d’abord créé un utilisateur administrateur dédié à la gestion du serveur. Ce compte est utilisé
+            pour réaliser les tâches d’administration au quotidien, plutôt que d’utiliser directement le compte root.
+        </p>
+
+        <img src="../assets/images/utilisateurs/user_create_admin.png" class="image1" alt="Création de l’utilisateur administrateur">
+        <p class="caption">
+            Création d’un compte administrateur spécifique pour gérer le serveur sans utiliser root directement.
+        </p>
+
+        <p>
+            Afin de lui donner les droits nécessaires, nous avons ajouté cet utilisateur au groupe <code>sudo</code>.
+            Cela lui permet d’exécuter des commandes d’administration en utilisant <code>sudo</code>, tout en gardant
+            une trace des actions réalisées et en limitant l’accès complet au système.
+        </p>
+
+        <img src="../assets/images/utilisateurs/user_admin_sudo_rights.png" class="image1" alt="Attribution des droits sudo à l’admin">
+        <p class="caption">
+            Attribution des droits sudo à l’utilisateur administrateur pour pouvoir exécuter des commandes privilégiées.
+        </p>
+
+        <p>
+            Nous avons ensuite créé deux comptes utilisateurs correspondant aux membres du binôme. Ces comptes sont
+            destinés à une utilisation courante, sans droits d’administration, pour respecter le principe de moindre
+            privilège.
+        </p>
+
+        <img src="../assets/images/utilisateurs/user_create_binome3_1.png" class="image1" alt="Création du premier utilisateur du binôme">
+        <p class="caption">
+            Création du premier utilisateur du binôme, utilisé pour les tâches courantes sur le serveur.
+        </p>
+
+        <img src="../assets/images/utilisateurs/user_create_binome3_2.png" class="image1" alt="Création du deuxième utilisateur du binôme">
+        <p class="caption">
+            Création du second utilisateur du binôme, avec un compte séparé pour chaque membre.
+        </p>
+
+        <p>
+            Enfin, nous avons créé un groupe spécifique pour notre binôme, afin de pouvoir partager plus facilement
+            des fichiers et des droits entre ces deux utilisateurs. Les deux comptes ont été ajoutés à ce groupe,
+            ce qui simplifie la gestion des permissions sur les répertoires communs.
+        </p>
+
+        <img src="../assets/images/utilisateurs/group_create_binome3.png" class="image1" alt="Création du groupe de binôme">
+        <p class="caption">
+            Création d’un groupe dédié au binôme, permettant de gérer des ressources partagées entre les deux comptes.
+        </p>
+    </section>
+<section>
+    <h3>Personnalisation du terminal Bash</h3>
+
+    <p>
+        Pour améliorer la lisibilité du terminal et faciliter le suivi des commandes, nous avons personnalisé l’invite de commande Bash.
+        Cette modification permet d’afficher l’heure à chaque ligne, ce qui est utile pour suivre l’ordre et le moment d’exécution des commandes.
+    </p>
+
+    <p>
+        La première capture montre l’ouverture du fichier <code>.bashrc</code> avec l’éditeur <code>nano</code>, suivi de la commande <code>source ~/.bashrc</code>
+        qui permet d’appliquer les modifications immédiatement.
+    </p>
+
+    <img src="../assets/images/ubuntu/modif_affichage1.png" class="image1" alt="Modification du terminal Bash — commandes exécutées">
+
+    <p>
+        La deuxième capture affiche le contenu du fichier <code>.bashrc</code> dans lequel nous avons modifié la variable <code>PS1</code>.
+        Cette ligne permet d’ajouter l’heure (<code>\t</code>) à l’invite de commande, suivie du nom d’utilisateur, du nom de la machine et du répertoire courant.
+    </p>
+
+    <img src="../assets/images/ubuntu/modif_affichage2.png" class="image1" alt="Modification du fichier .bashrc">
+
+    <h3>Personnalisation du terminal Bash</h3>
+
+    <p>
+        Pour améliorer la lisibilité du terminal et faciliter le suivi des commandes, nous avons personnalisé l’invite de commande Bash.
+        Cette modification permet d’afficher l’heure à chaque ligne, ce qui est utile pour suivre l’ordre et le moment d’exécution des commandes.
+    </p>
+
+    <p>
+        La première capture montre l’ouverture du fichier <code>.bashrc</code> avec l’éditeur <code>nano</code>, suivi de la commande <code>source ~/.bashrc</code>
+        qui permet d’appliquer les modifications immédiatement.
+    </p>
+
+    <img src="../assets/images/ubuntu/modif_affichage1.png" class="image1" alt="Modification du terminal Bash — commandes exécutées">
+
+    <p>
+        La deuxième capture affiche le contenu du fichier <code>.bashrc</code> dans lequel nous avons modifié la variable <code>PS1</code>.
+        Cette ligne permet d’ajouter l’heure (<code>\t</code>) à l’invite de commande, suivie du nom d’utilisateur, du nom de la machine et du répertoire courant.
+    </p>
+
+    <img src="../assets/images/ubuntu/modif_affichage2.png" class="image1" alt="Modification du fichier .bashrc">
+</section>
+
+
+</main>
+
+<footer>
+    SAÉ S1.03 — IUT de Paris Rives de Seine — 2025/2026
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
